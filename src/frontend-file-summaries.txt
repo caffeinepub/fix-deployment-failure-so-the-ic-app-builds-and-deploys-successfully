@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component that wraps PhoneLookupPage with the SiteLayout component to provide persistent header and footer.",
+  "frontend/src/api/phoneLookup.ts": "API helper that attempts direct fetch to the vehicle registration API endpoint with robust JSON/text response parsing and clear English error messages, with automatic fallback to backend proxy when direct fetch fails.",
+  "frontend/src/hooks/usePhoneLookup.ts": "React Query mutation hook that manages vehicle registration lookup requests using the updated backend method fetchVehicleInfo with loading, success, and error states.",
+  "frontend/src/pages/PhoneLookupPage.tsx": "Vehicle registration lookup page with dark hacker theme, terminal-style UI, neon green accents, sticky search form, Reset button, structured results display via LookupResults component, and grid layout optimized for desktop viewing.",
+  "frontend/src/index.css": "Global styles with dark hacker theme using OKLCH color system featuring near-black backgrounds, neon green primary accents, high-contrast text, custom glow effects, terminal-style card borders, and a terminal grid pattern utility class.",
+  "frontend/tailwind.config.js": "Tailwind configuration with JetBrains Mono monospace font, dark hacker theme color tokens, custom glow shadow utilities, and extended design system for terminal aesthetic.",
+  "frontend/src/main.tsx": "Application entry point with React Query and Internet Identity providers, plus service worker registration for PWA support and forced dark mode on initial load.",
+  "frontend/index.html": "HTML entry point with PWA meta tags, updated title and description for vehicle registration lookup, dark theme color, and manifest link for Android installability.",
+  "frontend/public/manifest.webmanifest": "Web app manifest defining PWA metadata for vehicle registration lookup including name, display mode (standalone), dark theme colors, and icon references for Android installation.",
+  "frontend/public/sw.js": "Service worker implementing network-first caching strategy with offline fallback for PWA functionality and app shell caching.",
+  "frontend/public/assets/pwa/icon-192x192.png": "192x192 PNG app icon with phone lock design in coral theme for PWA installation.",
+  "frontend/public/assets/pwa/icon-512x512.png": "512x512 PNG app icon with phone lock design in coral theme for PWA installation.",
+  "frontend/public/assets/pwa/maskable-192x192.png": "192x192 PNG maskable icon for Android adaptive icon support with safe zone padding.",
+  "frontend/public/assets/pwa/maskable-512x512.png": "512x512 PNG maskable icon for Android adaptive icon support with safe zone padding.",
+  "frontend/src/components/SiteHeader.tsx": "Sticky header component with vehicle/car branding using dark hacker theme with neon green accents, monospace typography, and terminal-style glow effects.",
+  "frontend/src/components/SiteFooter.tsx": "Footer component with dynamic copyright year, caffeine.ai attribution link with UTM tracking params using hostname-based app identifier, and heart icon in primary theme color.",
+  "frontend/src/components/SiteLayout.tsx": "Layout wrapper component that provides persistent header, main content area with gradient background, and footer structure with flexbox min-height layout.",
+  "frontend/src/components/InfoSection.tsx": "Informational sidebar with three cards explaining vehicle registration lookup functionality, limitations, and privacy notes using terminal-style dark hacker theme with monospace fonts.",
+  "frontend/src/components/LookupResults.tsx": "Results presentation component that displays structured data with expandable/collapsible sections for objects and arrays, scrollable monospace blocks for text, and nested value rendering with type-aware formatting."
+}

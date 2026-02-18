@@ -1,0 +1,71 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T14:25:55.349Z",
+  "summary": "Most vehicle-lookup API integration and UI copy/theme changes appear implemented, but the backend proxy does not URL-encode the registration value and the required generated hero image file is not present in the diff. The diff also introduces unrequested PWA/service-worker functionality and related assets.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Backend proxy method must call https://vehicle-number-info.snipy-owner.workers.dev/?reg=<value> with the provided registration value URL-encoded as needed.",
+      "reason": "The backend concatenates the raw `reg` text directly into the URL without any URL-encoding, which does not meet the \"URL-encoded as needed\" requirement.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Add a new hero illustration under frontend/public/assets/generated/ (vehicle-lookup-hero.dim_1600x900.png) and reference it from the hero <img>.",
+      "reason": "The page references the image path, but the diff shows no added files; therefore the required image asset is not evidenced as added under the specified directory.",
+      "evidence": [
+        "frontend/src/pages/PhoneLookupPage.tsx",
+        "File diff summary: ADDED FILES: none"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "PWA/service worker functionality (manifest, SW caching/offline strategy, installability meta) added/modified.",
+      "reason": "BuildRequest does not ask for PWA support, service workers, offline caching, or manifest changes.",
+      "evidence": [
+        "frontend/public/sw.js",
+        "frontend/public/manifest.webmanifest",
+        "frontend/index.html",
+        "frontend-file-summaries.txt (mentions service worker registration in frontend/src/main.tsx)"
+      ]
+    },
+    {
+      "description": "New/updated PWA icon assets (phone lock design in coral theme) included/modified.",
+      "reason": "BuildRequest does not request changing/adding app icons.",
+      "evidence": [
+        "frontend/public/assets/pwa/icon-192x192.png",
+        "frontend/public/assets/pwa/icon-512x512.png",
+        "frontend/public/assets/pwa/maskable-192x192.png",
+        "frontend/public/assets/pwa/maskable-512x512.png",
+        "frontend/public/manifest.webmanifest"
+      ]
+    },
+    {
+      "description": "Footer caffeine.ai attribution link with UTM tracking parameters based on hostname.",
+      "reason": "BuildRequest does not request adding or changing attribution/tracking links in the footer.",
+      "evidence": [
+        "frontend/src/components/SiteFooter.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/public/manifest.webmanifest",
+    "frontend/src/api/phoneLookup.ts",
+    "frontend/src/components/InfoSection.tsx",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/hooks/usePhoneLookup.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/PhoneLookupPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

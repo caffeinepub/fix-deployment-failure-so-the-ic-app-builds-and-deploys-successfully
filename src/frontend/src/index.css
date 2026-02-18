@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.5rem;
+        /* Light mode (fallback) */
+        --background: 0.99 0.005 240;
+        --foreground: 0.20 0.015 240;
+        --card: 1 0 0;
+        --card-foreground: 0.20 0.015 240;
+        --popover: 1 0 0;
+        --popover-foreground: 0.20 0.015 240;
+        --primary: 0.55 0.14 165;
+        --primary-foreground: 0.99 0.005 165;
+        --secondary: 0.96 0.008 240;
+        --secondary-foreground: 0.25 0.015 240;
+        --muted: 0.97 0.008 240;
+        --muted-foreground: 0.50 0.012 240;
+        --accent: 0.92 0.025 180;
+        --accent-foreground: 0.25 0.015 180;
+        --destructive: 0.58 0.20 25;
+        --destructive-foreground: 0.99 0.005 25;
+        --border: 0.92 0.010 240;
+        --input: 0.92 0.010 240;
+        --ring: 0.55 0.14 165;
+        --chart-1: 0.60 0.12 165;
+        --chart-2: 0.65 0.10 200;
+        --chart-3: 0.70 0.08 140;
+        --chart-4: 0.58 0.14 180;
+        --chart-5: 0.75 0.06 220;
+        --success: 0.62 0.16 150;
+        --success-foreground: 0.99 0.005 150;
+    }
+
+    .dark {
+        /* Dark hacker theme with neon green accents */
+        --background: 0.08 0.015 150;
+        --foreground: 0.92 0.08 145;
+        --card: 0.12 0.018 150;
+        --card-foreground: 0.92 0.08 145;
+        --popover: 0.10 0.016 150;
+        --popover-foreground: 0.92 0.08 145;
+        --primary: 0.75 0.20 145;
+        --primary-foreground: 0.08 0.015 145;
+        --secondary: 0.18 0.020 150;
+        --secondary-foreground: 0.92 0.08 145;
+        --muted: 0.20 0.020 150;
+        --muted-foreground: 0.60 0.08 145;
+        --accent: 0.65 0.18 60;
+        --accent-foreground: 0.08 0.015 60;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 0.92 0.08 15;
+        --border: 0.25 0.08 145;
+        --input: 0.20 0.020 150;
+        --ring: 0.75 0.20 145;
+        --chart-1: 0.70 0.18 145;
+        --chart-2: 0.65 0.16 160;
+        --chart-3: 0.75 0.14 130;
+        --chart-4: 0.60 0.20 170;
+        --chart-5: 0.80 0.12 120;
+        --success: 0.70 0.18 145;
+        --success-foreground: 0.08 0.015 145;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+@layer utilities {
+    .glow-text {
+        text-shadow: 0 0 10px oklch(var(--primary) / 0.5),
+                     0 0 20px oklch(var(--primary) / 0.3),
+                     0 0 30px oklch(var(--primary) / 0.2);
+    }
+    
+    .shadow-glow {
+        box-shadow: 0 0 15px oklch(var(--primary) / 0.15),
+                    0 0 30px oklch(var(--primary) / 0.08),
+                    0 4px 6px -1px rgb(0 0 0 / 0.3);
+    }
+    
+    .terminal-card {
+        position: relative;
+    }
+    
+    .terminal-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, 
+            oklch(var(--primary) / 0.3), 
+            transparent 50%, 
+            oklch(var(--primary) / 0.2));
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, 
+                      linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+    }
+    
+    .terminal-grid {
+        background-image: 
+            linear-gradient(to right, #0f0 0.5px, transparent 0.5px),
+            linear-gradient(to bottom, #0f0 0.5px, transparent 0.5px);
+        background-size: 40px 40px;
+        opacity: 0.02;
+    }
+}

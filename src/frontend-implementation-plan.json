@@ -1,0 +1,121 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Vehicle registration lookup API integration + dark hacker-style theme",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Update the direct lookup request to use the vehicle registration API URL with URL-encoded `reg`, preserving direct-fetch then backend-proxy fallback behavior and JSON/text rendering.",
+      "acceptanceCriteria": [
+        "When a user submits a registration value, the frontend attempts a direct GET request to `https://vehicle-number-info.snipy-owner.workers.dev/?reg=<encoded>`.",
+        "accepts JSON responses and displays them as structured data; accepts non-JSON responses and displays them as text.",
+        "If direct fetch fails, the request is retried via the backend proxy and still displays results."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/api/phoneLookup.ts",
+          "operation": "modify",
+          "description": "Replace the current API base URL with `https://vehicle-number-info.snipy-owner.workers.dev/?reg=` and send the trimmed user input as the URL-encoded `reg` query value; keep direct-fetch then backend-fallback behavior and maintain JSON vs text handling/return shape."
+        },
+        {
+          "path": "frontend/src/hooks/usePhoneLookup.ts",
+          "operation": "modify",
+          "description": "Update the backend-fallback function wiring to call the backend actor method `fetchVehicleInfo(reg)` (per the generated frontend actor types) and pass it into the fetch helper; keep the same mutation contract for the UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Update all user-facing copy and input semantics from phone lookup to vehicle registration (plate) lookup across the page and site shell, keeping English-only text.",
+      "acceptanceCriteria": [
+        "The main page title and instructions refer to vehicle registration/plate number (not phone numbers).",
+        "The input label/placeholder reflect vehicle registration examples (e.g., “e.g., MH12AB1234”).",
+        "No user-facing copy mentions phone lookup/carrier/location/line type."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PhoneLookupPage.tsx",
+          "operation": "modify",
+          "description": "Update hero title/description, form labels/placeholders, submit/empty-state/reset/validation strings, and any icons/semantics to vehicle registration lookup (plate/reg) terminology; keep all copy in English. Continue composing existing shadcn-ui components (Button/Input/Card/etc) without editing `frontend/src/components/ui`. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Update header title/subtitle and iconography to reflect vehicle registration lookup (no phone terminology). Continue composing existing shadcn-ui styling patterns. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/InfoSection.tsx",
+          "operation": "modify",
+          "description": "Rewrite the informational sidebar text to describe vehicle registration lookup behavior/limitations/privacy without mentioning phone/carrier/location/line type. Continue composing existing shadcn-ui Card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update document title and meta description to vehicle registration lookup branding (English-only) and remove phone lookup wording."
+        },
+        {
+          "path": "frontend/public/manifest.webmanifest",
+          "operation": "modify",
+          "description": "Update PWA name/short_name/description to vehicle registration lookup branding (English-only) and remove phone lookup wording; keep existing icons and structure."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Apply a dark hacker/terminal visual theme across the app and default to dark mode on load with neon/terminal accents (not blue/purple-dominant).",
+      "acceptanceCriteria": [
+        "On first load, the UI renders in dark mode without requiring a user toggle.",
+        "Theme uses a dark background with high-contrast text and neon/terminal-like accents (avoid a blue/purple-dominant palette).",
+        "Typography and components (header/cards/buttons/results) consistently reflect the hacker/terminal aesthetic (e.g., stronger use of mono for technical elements, subtle glow/scanline-like effects are acceptable as long as readability remains high)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure dark mode is enabled by default on initial load by applying the `dark` class to the document root before the React app renders."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Adjust global theme tokens to a dark hacker palette (near-black surfaces, high-contrast foreground, neon green/amber accents) and add subtle, readable terminal-style global styling (e.g., mono emphasis and restrained glow/scanline-like effects) while preserving Tailwind variable-based theming."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme utilities (e.g., additional shadows/glow and/or color token usage) to support the hacker/terminal aesthetic consistently across composed components."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Align header typography/surfaces/accents with the dark hacker theme (e.g., mono title, neon accent, subtle glow) while continuing to compose existing shadcn-ui components and styles. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PhoneLookupPage.tsx",
+          "operation": "modify",
+          "description": "Update page-level styling (hero background, cards/buttons/results area) to match the dark hacker/terminal aesthetic and ensure readability; continue composing existing shadcn-ui components without editing `frontend/src/components/ui`. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add and wire a new dark hacker-style vehicle lookup hero illustration as a static asset from `frontend/public/assets/generated`.",
+      "acceptanceCriteria": [
+        "A new image exists under `frontend/public/assets/generated/` and is referenced by the hero `<img>` on the lookup page.",
+        "The hero visual matches the dark hacker aesthetic and clearly reads as vehicle/plate/terminal-themed (purely visual; no required text).",
+        "No backend routing is used to serve the image; it is loaded as a static asset path."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero illustration asset (dark hacker-style terminal UI + license plate/vehicle motif) at the exact required path: `frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png`."
+        },
+        {
+          "path": "frontend/src/pages/PhoneLookupPage.tsx",
+          "operation": "modify",
+          "description": "Replace the hero image reference to use the new static asset at `frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png` and update the `alt` text to match the vehicle-registration theme. Continue composing existing shadcn-ui components. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

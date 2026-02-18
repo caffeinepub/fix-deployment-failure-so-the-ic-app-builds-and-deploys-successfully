@@ -1,0 +1,124 @@
+{
+  "kind": "build_request",
+  "title": "Integrate vehicle registration lookup API and apply dark hacker-style theme",
+  "projectName": "Vehicle Lookup",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Replace the current lookup API base URL with the vehicle registration lookup endpoint `https://vehicle-number-info.snipy-owner.workers.dev/?reg=` and send the user-entered registration value as the `reg` query parameter (URL-encoded), keeping the same direct-fetch then backend-proxy fallback behavior.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This API  https://vehicle-number-info.snipy-owner.workers.dev/?reg="
+        ]
+      },
+      "acceptanceCriteria": [
+        "When a user submits a registration value, the frontend attempts a direct GET request to `https://vehicle-number-info.snipy-owner.workers.dev/?reg=<encoded>`.",
+        "accepts JSON responses and displays them as structured data; accepts non-JSON responses and displays them as text.",
+        "If direct fetch fails, the request is retried via the backend proxy and still displays results."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Update the backend proxy method to call `https://vehicle-number-info.snipy-owner.workers.dev/?reg=` with the provided registration value appended (URL-encoded as needed) instead of the existing phone lookup endpoint.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This API  https://vehicle-number-info.snipy-owner.workers.dev/?reg="
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend outbound HTTP GET uses `https://vehicle-number-info.snipy-owner.workers.dev/?reg=<value>`.",
+        "The frontend backend-fallback path continues to function without CORS issues.",
+        "No additional backend actors/services are introduced (single-actor remains)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update the UI copy and input semantics from “phone number lookup” to “vehicle registration lookup” across the page and site shell, keeping all user-facing text in English (e.g., header title/subtitle, hero title/description, input label/placeholder, submit button text, empty-state text, and informational sidebar text).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "This API  https://vehicle-number-info.snipy-owner.workers.dev/?reg="
+        ]
+      },
+      "acceptanceCriteria": [
+        "The main page title and instructions refer to vehicle registration/plate number (not phone numbers).",
+        "The input label/placeholder reflect vehicle registration examples (e.g., “e.g., MH12AB1234”).",
+        "No user-facing copy mentions phone lookup/carrier/location/line type."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Apply a dark “hacker feel” visual theme across the app (colors, typography, surfaces, and accents), and make the app default to dark mode on load.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Add and dark theme hacher feel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On first load, the UI renders in dark mode without requiring a user toggle.",
+        "Theme uses a dark background with high-contrast text and neon/terminal-like accents (avoid a blue/purple-dominant palette).",
+        "Typography and components (header/cards/buttons/results) consistently reflect the hacker/terminal aesthetic (e.g., stronger use of mono for technical elements, subtle glow/scanline-like effects are acceptable as long as readability remains high)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Generate and add a new hero illustration that matches the dark hacker theme and vehicle-registration concept, and update the page to use it as a static asset from `frontend/public/assets/generated`.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "Add and dark theme hacher feel"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new image exists under `frontend/public/assets/generated/` and is referenced by the hero `<img>` on the lookup page.",
+        "The hero visual matches the dark hacker aesthetic and clearly reads as vehicle/plate/terminal-themed (purely visual; no required text).",
+        "No backend routing is used to serve the image; it is loaded as a static asset path."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under `frontend/src/components/ui` (compose existing components instead).",
+    "Do not modify immutable hook/entry files listed in `SYSTEM_CONTEXT.frontend.immutablePaths`.",
+    "Keep backend as a single Motoko actor in `backend/main.mo`; only add `backend/migration.mo` if existing stable state must be migrated."
+  ],
+  "nonGoals": [
+    "Adding third-party authentication providers (only Internet Identity is supported).",
+    "Adding real-time features (WebSockets/chat/push).",
+    "Adding external databases or non-Motoko backend services."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dark hacker-style vehicle lookup hero illustration with terminal UI + license plate motif (vehicle-lookup-hero.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T14:25:55.352Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 4,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Replace the current lookup API base URL with the vehicle registration lookup endpoint `https://vehicle-number-info.snipy-owner.workers.dev/?reg=` and send the user-entered registration value as the `reg` query parameter (URL-encoded), keeping the same direct-fetch then backend-proxy fallback behavior.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/api/phoneLookup.ts",
+          "frontend/src/hooks/usePhoneLookup.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/api/phoneLookup.ts",
+          "frontend/src/hooks/usePhoneLookup.ts"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Update the backend proxy method to call `https://vehicle-number-info.snipy-owner.workers.dev/?reg=` with the provided registration value appended (URL-encoded as needed) instead of the existing phone lookup endpoint.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update the UI copy and input semantics from “phone number lookup” to “vehicle registration lookup” across the page and site shell, keeping all user-facing text in English (e.g., header title/subtitle, hero title/description, input label/placeholder, submit button text, empty-state text, and informational sidebar text).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/PhoneLookupPage.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/InfoSection.tsx",
+          "frontend/index.html",
+          "frontend/public/manifest.webmanifest"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/PhoneLookupPage.tsx",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/components/InfoSection.tsx",
+          "frontend/index.html",
+          "frontend/public/manifest.webmanifest"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Apply a dark “hacker feel” visual theme across the app (colors, typography, surfaces, and accents), and make the app default to dark mode on load.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/main.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/pages/PhoneLookupPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/SiteHeader.tsx",
+          "frontend/src/pages/PhoneLookupPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Generate and add a new hero illustration that matches the dark hacker theme and vehicle-registration concept, and update the page to use it as a static asset from `frontend/public/assets/generated`.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png",
+          "frontend/src/pages/PhoneLookupPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png",
+          "frontend/src/pages/PhoneLookupPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/public/assets/generated/vehicle-lookup-hero.dim_1600x900.png",
+    "frontend/public/manifest.webmanifest",
+    "frontend/src/api/phoneLookup.ts",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/InfoSection.tsx",
+    "frontend/src/components/SiteFooter.tsx",
+    "frontend/src/components/SiteHeader.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/usePhoneLookup.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/PhoneLookupPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
